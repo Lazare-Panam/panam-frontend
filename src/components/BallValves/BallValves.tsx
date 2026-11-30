@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { Box, Typography, CircularProgress, useMediaQuery, Drawer, IconButton } from "@mui/material"
 import { alpha } from "@mui/material/styles"
 import FilterListIcon from "@mui/icons-material/FilterList"
@@ -17,6 +17,8 @@ interface BallValvePageProps {
   defaultSeries?: string[]
   defaultBodyMaterials?: string[]
   defaultConfigurations?: string[]
+  intro?: ReactNode // extra copy under the chips (e.g. a guide link)
+  after?: ReactNode // section below the product table (e.g. a spec table)
 }
 
 export default function BallValvePage({
@@ -26,6 +28,8 @@ export default function BallValvePage({
   defaultSeries,
   defaultBodyMaterials,
   defaultConfigurations,
+  intro,
+  after,
 }: BallValvePageProps = {}) {
   const isMobile = useMediaQuery("(max-width:1200px)")
   const [filters, setFilters] = useState<BallValveFilters>({
@@ -68,6 +72,7 @@ export default function BallValvePage({
             </Box>
           ))}
         </Box>
+        {intro}
       </Box>
 
       <Box sx={{ p: { xs: 2, md: 3 }, flex: 1 }}>
@@ -95,6 +100,7 @@ export default function BallValvePage({
           <BallValveSidebar filters={filters} setFilters={setFilters} filterOptions={filterOptions} filtersLoading={filtersLoading} activeCount={activeCount} />
         </Drawer>
       </Box>
+      {after}
     </Box>
   )
 }
