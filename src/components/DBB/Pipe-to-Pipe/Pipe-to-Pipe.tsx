@@ -134,21 +134,6 @@ export default function PipexPipeDBB() {
       <meta name="twitter:card" content="summary_large_image" />
       <link rel="canonical" href="https://www.panamvalve.com/double-block-and-bleed-valves/pipe-to-pipe" />
       <meta name="robots" content="index, follow" />
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: PXP_DESCRIPTION.title,
-          description: PXP_DESCRIPTION.description,
-          brand: { "@type": "Brand", name: "PANAM®" },
-          image: "https://pblol2.blob.core.windows.net/panam-images/panam-image-compressed/products/DBB/DBB-pxp.jpg",
-          additionalProperty: PXP_DESCRIPTION.specs.map(s => ({
-            "@type": "PropertyValue",
-            name: "Specification",
-            value: s,
-          })),
-        })}
-      </script>
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh", bgcolor: "#f8f9fa" }}>
       <Box sx={{ p: 4, borderBottom: "1px solid rgba(0,0,0,0.08)", bgcolor: "background.paper" }}>
         <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: BRAND_BLUE }}>

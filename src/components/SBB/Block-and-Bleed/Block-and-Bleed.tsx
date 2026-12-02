@@ -125,19 +125,6 @@ export default function BlockAndBleedSBB() {
       <meta name="twitter:card" content="summary_large_image" />
       <link rel="canonical" href={CANONICAL} />
       <meta name="robots" content="index, follow" />
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: BB_SBB_DESCRIPTION.title,
-          description: BB_SBB_DESCRIPTION.description,
-          brand: { "@type": "Brand", name: "PANAM®" },
-          image: IMAGE,
-          additionalProperty: BB_SBB_DESCRIPTION.specs.map(s => ({
-            "@type": "PropertyValue", name: "Specification", value: s,
-          })),
-        })}
-      </script>
       <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh", bgcolor: "#f8f9fa" }}>
         <Box sx={{ p: 4, borderBottom: "1px solid rgba(0,0,0,0.08)", bgcolor: "background.paper" }}>
           <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: BRAND_BLUE }}>

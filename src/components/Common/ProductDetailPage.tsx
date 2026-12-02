@@ -84,21 +84,10 @@ export default function ProductDetailPage({ backHref, backLabel, image, partNumb
   // always correct regardless of how each product route is structured.
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath ?? pathname.replace(/\/+$/, "")}`
 
-  // schema.org/Product built entirely from existing props — no invented data. Specs become
-  // additionalProperty entries. Offers are deliberately omitted: pricing is quote-based, and an
-  // offer without a price triggers Search Console warnings. Google reads JSON-LD anywhere in the page.
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${partNumber} ${title}`,
-    sku: partNumber,
-    mpn: partNumber,
-    image,
-    description: metaDescription,
-    brand: { "@type": "Brand", name: "PANAM" },
-    url: canonicalUrl,
-    additionalProperty: specs.map(s => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
-  }
+  // No schema.org/Product JSON-LD on purpose. Google requires "offers" (with a price), "review"
+  // or "aggregateRating" on Product markup; pricing is quote-based and there are no product
+  // reviews, so every page was flagged invalid in Search Console. Re-add it with a real Offer
+  // once list prices are published.
 
   return (
     <>
@@ -114,7 +103,6 @@ export default function ProductDetailPage({ backHref, backLabel, image, partNumb
       <meta property="og:type" content="product" />
       <meta property="og:url" content={canonicalUrl} />
       <meta name="robots" content="index, follow" />
-      <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
       <Box sx={{ bgcolor: "#f8f9fa", minHeight: "100vh" }}>
         {/* ── BACK BAR ── */}
         <Box sx={{ bgcolor: "background.paper", borderBottom: "1px solid rgba(0,0,0,0.07)", px: { xs: 2, md: 5 }, py: 1.5 }}>
