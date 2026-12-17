@@ -12,6 +12,7 @@ import {
   THREAD_TYPE_LABELS, SEAL_MATERIAL_LABELS, SPRING_LABELS, CONNECTION_SIZE_LABELS
 } from "../hooks/types"
 import { useCartStore } from "../../store/useCartStore"
+import AskOnWhatsAppButton from "../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -125,19 +126,22 @@ function ReliefValveRow({ row }: { row: ReliefValveDto }) {
                       <Spec label="Seal Material" value={SEAL_MATERIAL_LABELS[row.sealMaterial] ?? row.sealMaterial} />
                       {row.options && <Spec label="Options" value={row.options} />}
                     </Stack>
-                    <Button variant="contained"
-                      onClick={() => addItem({
-                        cartItemId: row.partNumber,
-                        id: String(row.id),
-                        name: `Relief Valve — ${row.partNumber}`,
-                        image: row.imageUrl,
-                        quantity: 1,
-                        partNumber: row.partNumber,
-                        specs,
-                      })}
-                      sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: "#0199d4" } }}>
-                      Add to Quote
-                    </Button>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                      <Button variant="contained"
+                        onClick={() => addItem({
+                          cartItemId: row.partNumber,
+                          id: String(row.id),
+                          name: `Relief Valve — ${row.partNumber}`,
+                          image: row.imageUrl,
+                          quantity: 1,
+                          partNumber: row.partNumber,
+                          specs,
+                        })}
+                        sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: "#0199d4" } }}>
+                        Add to Quote
+                      </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
+                    </Stack>
                   </Box>
                 </Stack>
               </Box>

@@ -9,6 +9,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp"
 import { type FilterElementDTO } from "../hooks/typesElement"
 import { useCartStore } from "../../store/useCartStore"
+import AskOnWhatsAppButton from "../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -124,7 +125,7 @@ function PSERow({ row }: { row: FilterElementDTO }) {
                       <Spec label="Pore Size"         value={`${row.poreSize} μm`} />
                       <Spec label="Material"          value="Stainless Steel 316" />
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained"
                         onClick={e => { e.stopPropagation(); handleAddToCart() }}
                         sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, "&:hover": { bgcolor: "#0199d4" }, fontFamily: PRIMARY_FONT }}>
@@ -135,6 +136,7 @@ function PSERow({ row }: { row: FilterElementDTO }) {
                         sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", borderColor: BRAND_BLUE, color: BRAND_BLUE, "&:hover": { bgcolor: alpha(BRAND_BLUE, 0.05) }, fontFamily: PRIMARY_FONT }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

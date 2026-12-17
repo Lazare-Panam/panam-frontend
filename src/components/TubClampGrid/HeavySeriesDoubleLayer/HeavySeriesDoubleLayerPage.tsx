@@ -14,6 +14,7 @@ import FilterListIcon from '@mui/icons-material/FilterList'
 import { useMediaQuery, Drawer } from '@mui/material'
 import { HEAVY_SERIES_DOUBLE_LAYER_DATA, type HeavySeriesDoubleLayerItem } from './heavySeriesDoubleLayerData'
 import { useCartStore } from '../../store/useCartStore'
+import AskOnWhatsAppButton from '../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -183,10 +184,13 @@ function HeavyDoubleLayerRow({ row }: { row: HeavySeriesDoubleLayerItem }) {
                       <Spec label="Bolt Size" value={row.boltSize} />
                       <Spec label="Note" value="ONE SET = Top Plate + Bottom Plate + Locking Plate + 2 Stacking Bolts + 2 Hex Bolts + 2 Set PP Jaws" />
                     </Stack>
-                    <Button variant="contained" onClick={handleAdd}
-                      sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, '&:hover': { bgcolor: '#0199d4' } }}>
-                      Add to Quote
-                    </Button>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                      <Button variant="contained" onClick={handleAdd}
+                        sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, '&:hover': { bgcolor: '#0199d4' } }}>
+                        Add to Quote
+                      </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
+                    </Stack>
                   </Box>
                 </Stack>
               </Box>

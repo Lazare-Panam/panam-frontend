@@ -11,6 +11,7 @@ import FilterListIcon from '@mui/icons-material/FilterList'
 import { type TubingDTO, type TubingFilters, type AvailableCountsTubing } from '../hooks/tubingData'
 import { TubingSidebar } from './TubingSidebar'
 import { useCartStore } from '../../store/useCartStore'
+import AskOnWhatsAppButton from '../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -109,10 +110,13 @@ function TubingRow({ row }: { row: TubingDTO }) {
                       <Spec label="Unit System" value={row.unit === 'imperial' ? 'Imperial' : 'Metric'} />
                       <Spec label="Working Pressure" value={`${row.workingPressurePsi.toLocaleString()} psi / ${row.workingPressureBar} bar`} />
                     </Stack>
-                    <Button variant="contained" onClick={handleAddToCart}
-                      sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' }, fontFamily: PRIMARY_FONT }}>
-                      Add to Quote
-                    </Button>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                      <Button variant="contained" onClick={handleAddToCart}
+                        sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' }, fontFamily: PRIMARY_FONT }}>
+                        Add to Quote
+                      </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
+                    </Stack>
                   </Box>
                 </Stack>
               </Box>

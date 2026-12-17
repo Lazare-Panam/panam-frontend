@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useNavigate, useLocation, Link as RouterLink } from "react-router-dom"
 import { Box, Typography, Stack, Chip, Button, Divider, Card, CardActionArea, CardContent } from "@mui/material"
 import Grid from "@mui/material/Grid"
@@ -5,6 +6,8 @@ import { alpha } from "@mui/material/styles"
 import ArrowBackIcon from "@mui/icons-material/ArrowBack"
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart"
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined"
+import QuoteRequestModal from "./QuoteRequestModal"
+import AskOnWhatsAppButton from "./AskOnWhatsAppButton"
 import { useCartStore } from "../store/useCartStore"
 import { productMetaDescription, productMetaTitle } from "../../data/seoMetaRules"
 
@@ -73,6 +76,7 @@ export default function ProductDetailPage({ backHref, backLabel, image, partNumb
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const addItem = useCartStore(s => s.addItem)
+  const [quoteOpen, setQuoteOpen] = useState(false)
 
   // Hand-written SEO copy from the HP product spreadsheet, keyed by part number.
   // When a part has an entry, its meta title/description win; otherwise fall back
@@ -184,7 +188,7 @@ export default function ProductDetailPage({ backHref, backLabel, image, partNumb
               <Divider sx={{ mb: 4 }} />
 
               {/* Actions */}
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} useFlexGap sx={{ flexWrap: { sm: "wrap" } }}>
                 <Button
                   variant="contained"
                   size="large"
@@ -207,20 +211,21 @@ export default function ProductDetailPage({ backHref, backLabel, image, partNumb
                 <Button
                   variant="outlined"
                   size="large"
-                  href={`mailto:sales@panamvalves.co.uk?subject=Enquiry: ${partNumber}`}
+                  onClick={() => setQuoteOpen(true)}
                   sx={{
                     borderColor: BRAND_BLUE,
                     color: BRAND_BLUE,
                     fontWeight: 700,
                     textTransform: "none",
                     borderRadius: "8px",
-                    px: 4,
+                    px: 2.5,
                     py: 1.5,
                     fontFamily: PRIMARY_FONT,
                     "&:hover": { bgcolor: alpha(BRAND_BLUE, 0.05) },
                   }}>
-                  Email Enquiry
+                  Request a Quote
                 </Button>
+                <AskOnWhatsAppButton product={`${partNumber} (${title})`} size="large" sx={{ borderRadius: "8px", px: 2.5, py: 1.5, fontFamily: PRIMARY_FONT }} />
                 <Button
                   component={RouterLink}
                   to="/catalogPDFs"
@@ -232,7 +237,7 @@ export default function ProductDetailPage({ backHref, backLabel, image, partNumb
                     fontWeight: 700,
                     textTransform: "none",
                     borderRadius: "8px",
-                    px: 3,
+                    px: 2,
                     py: 1.5,
                     fontFamily: PRIMARY_FONT,
                     "&:hover": { color: BRAND_BLUE, bgcolor: alpha(BRAND_BLUE, 0.05) },
@@ -242,6 +247,8 @@ export default function ProductDetailPage({ backHref, backLabel, image, partNumb
               </Stack>
             </Grid>
           </Grid>
+
+          <QuoteRequestModal open={quoteOpen} onClose={() => setQuoteOpen(false)} partNumber={partNumber} title={title} image={image} specs={specs} />
 
           {/* ── RELATED ── */}
           {related.length > 0 && (

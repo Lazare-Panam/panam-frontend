@@ -11,6 +11,7 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import { useCartStore } from '../../../../store/useCartStore'
 import { BODY_MATERIAL_LABELS, END_CONNECTION_LABELS, CONFIGURATION_LABELS } from '../../hooks/types'
 import { type NeedleValveHPDTO } from '../../../../../api/needleValveApi'
+import AskOnWhatsAppButton from '../../../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 
@@ -120,10 +121,13 @@ function Row({ model }: { model: NeedleValveHPDTO }) {
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       {Object.entries(specs).map(([k, val]) => <Spec key={k} label={k} value={val} />)}
                     </Stack>
-                    <Button variant="contained" onClick={handleAddToQuote}
-                      sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' } }}>
-                      Add to Quote
-                    </Button>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                      <Button variant="contained" onClick={handleAddToQuote}
+                        sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' } }}>
+                        Add to Quote
+                      </Button>
+                      <AskOnWhatsAppButton product={model.partNumber} />
+                    </Stack>
                   </Box>
                 </Stack>
               </Box>

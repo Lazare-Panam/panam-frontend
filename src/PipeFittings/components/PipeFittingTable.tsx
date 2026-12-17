@@ -14,6 +14,7 @@ import { useCartStore } from '../../components/store/useCartStore'
 import { PipeFittingSidebar } from './PipeFittingSidebar'
 import { type PipeFittingFilters, } from '../hooks/types'
 import { type PipeFittingFilterOptions } from '../../api/pipeFittingApi'
+import AskOnWhatsAppButton from '../../components/Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 
@@ -123,7 +124,7 @@ function Row({ model }: { model: PipeFittingDTO }) {
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       {Object.entries(specs).map(([k, v]) => <Spec key={k} label={k} value={v} />)}
                     </Stack>
-                    <Stack direction="row" gap={2}>
+                    <Stack direction="row" gap={2} flexWrap="wrap">
                       <Button variant="contained" onClick={handleAddToQuote}
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' } }}>
                         Add to Quote
@@ -132,6 +133,7 @@ function Row({ model }: { model: PipeFittingDTO }) {
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', borderColor: BRAND_BLUE, color: BRAND_BLUE, '&:hover': { borderColor: '#0199d4', color: '#0199d4' } }}>
                         View Full Details
                       </Button>
+                      <AskOnWhatsAppButton product={model.partNo} />
                     </Stack>
                   </Box>
                 </Stack>

@@ -1,15 +1,10 @@
 import { Box, Fab, Zoom } from "@mui/material"
 import { useLocation } from "react-router-dom"
 import WhatsAppIcon from "@mui/icons-material/WhatsApp"
+import { WHATSAPP_GREEN, whatsAppUrl } from "./whatsapp"
 
-// WhatsApp's official "Click to Chat" format: full international number, no +, no leading 0, no spaces.
-// 07369 243459 (UK) -> +44 7369 243459 -> 447369243459
-const WHATSAPP_NUMBER = "447369243459"
-const PREFILLED_MESSAGE = "Hi Panam Valve, I have an enquiry."
-// wa.me answers with a 302 to this URL; linking here directly avoids the redirect (flagged by SEO audits)
-const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(PREFILLED_MESSAGE)}`
+const WHATSAPP_URL = whatsAppUrl("Hi Panam Valve, I have an enquiry.")
 
-const WHATSAPP_GREEN = "#25D366"
 // Mirror StickyQuoteButton's hide-list so we don't clutter the transactional/admin pages.
 const HIDDEN_ON_PREFIXES = ["/enquiry", "/admin", "/dashboard", "/cart", "/login"]
 

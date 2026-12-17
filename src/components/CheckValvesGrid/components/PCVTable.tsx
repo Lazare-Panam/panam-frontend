@@ -10,6 +10,7 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp"
 import { type PCVDto } from "../../../api/checkValveApi"
 import { INLET_OUTLET_LABELS, MATERIAL_LABELS, formatPressure } from "../hooks/types"
 import { useCartStore } from "../../store/useCartStore"
+import AskOnWhatsAppButton from "../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -129,7 +130,7 @@ function PCVRow({ row }: { row: PCVDto }) {
                       <Spec label="Outlet Type" value={row.outlet ? (INLET_OUTLET_LABELS[row.outlet] ?? row.outlet) : undefined} />
                       <Spec label="Outlet Size" value={row.outletTubeOD ?? undefined} />
                     </Stack>
-                    <Stack direction="row" gap={2}>
+                    <Stack direction="row" gap={2} flexWrap="wrap">
                       <Button
                         variant="contained"
                         onClick={e => {
@@ -155,6 +156,7 @@ function PCVRow({ row }: { row: PCVDto }) {
                       >
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

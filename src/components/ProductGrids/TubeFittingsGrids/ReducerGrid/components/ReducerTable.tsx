@@ -7,6 +7,7 @@ import { type ReducerDto } from "../../../../../api/tubefittingApi"
 import { FITTING_TYPE_LABELS, TUBE_OD_UNIT_LABELS } from "../hook/types"
 import { useCartStore } from "../../../../store/useCartStore"
 import { ProductTable } from "../../../Common/ProductTable"
+import AskOnWhatsAppButton from "../../../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -123,13 +124,14 @@ function ReducerRow({ row }: { row: ReducerDto }) {
                       <Spec label="Tube OD 2" value={`${row.tubeOD2} ${unit2}`} />
                       <Spec label="Unit System" value={isMixed ? "Mixed (Metric × Imperial)" : TUBE_OD_UNIT_LABELS[row.tubeODUnit]} />
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={() => addItem(cartItem)} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: "#0199d4" } }}>
                         Add to Quote
                       </Button>
                       <Button variant="outlined" component="a" href={detailHref} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", borderColor: BRAND_BLUE, color: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

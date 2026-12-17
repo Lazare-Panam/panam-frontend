@@ -13,6 +13,7 @@ import { JIC_FITTING_TYPE_LABELS, JIC_P1_TYPE_LABELS, type JICFittingFilters } f
 import { type JICFittingFilterOptions } from '../../../api/jicFittingApi'
 import { useCartStore } from '../../store/useCartStore'
 import { JICFittingSidebar } from './JICFittingSidebar'
+import AskOnWhatsAppButton from '../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 
@@ -120,7 +121,7 @@ function Row({ model, section }: { model: JICFittingDTO; section: string }) {
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       {Object.entries(specs).map(([k, v]) => <Spec key={k} label={k} value={v} />)}
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained"
                         onClick={e => { e.stopPropagation(); handleAddToQuote() }}
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' } }}>
@@ -131,6 +132,7 @@ function Row({ model, section }: { model: JICFittingDTO; section: string }) {
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', borderColor: BRAND_BLUE, color: BRAND_BLUE, '&:hover': { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={model.partNo} />
                     </Stack>
                   </Box>
                 </Stack>

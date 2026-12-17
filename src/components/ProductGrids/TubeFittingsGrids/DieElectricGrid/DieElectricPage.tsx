@@ -13,6 +13,7 @@ import { FilterGroup } from "../../Common/FilterGroup"
 import { SmartCheckList } from "../../Common/SmartCheckList"
 import { ProductTable } from "../../Common/ProductTable"
 import { countBy } from "../../Common/filterUtils"
+import AskOnWhatsAppButton from "../../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -132,13 +133,14 @@ function DielectricRow({ row }: { row: DielectricItem }) {
                       <Spec label="Pressure Rating" value="34.47 MPa (5000 PSI)" />
                       <Spec label="Temp Rating" value="-40°C to 93°C" />
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={() => addItem(cartItem)} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: "#0199d4" } }}>
                         Add to Quote
                       </Button>
                       <Button variant="outlined" component="a" href={detailHref} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", borderColor: BRAND_BLUE, color: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>
@@ -241,13 +243,14 @@ function GasketRow({ row }: { row: GasketItem }) {
                       <Spec label="Thread Unit" value={row.threadUnit} />
                       <Spec label="Material" value="SS316 / Carbon Steel / Copper" />
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={() => addItem(cartItem)} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: "#0199d4" } }}>
                         Add to Quote
                       </Button>
                       <Button variant="outlined" component="a" href={detailHref} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", borderColor: BRAND_BLUE, color: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

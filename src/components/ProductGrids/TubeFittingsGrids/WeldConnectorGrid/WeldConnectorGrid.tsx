@@ -13,6 +13,7 @@ import { SmartCheckList } from "../../Common/SmartCheckList"
 import { UnitToggle } from "../../Common/UnitToggle"
 import { ProductTable } from "../../Common/ProductTable"
 import { countBy } from "../../Common/filterUtils"
+import AskOnWhatsAppButton from "../../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -149,13 +150,14 @@ function Row({ row }: { row: WeldGaugeItem }) {
                       {row.threadType && <Spec label="Thread Type" value={THREAD_TYPE_LABELS[row.threadType] ?? row.threadType} />}
                       <Spec label="Material" value="SS 316" />
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={() => addItem(cartItem)} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: "#0199d4" } }}>
                         Add to Quote
                       </Button>
                       <Button variant="outlined" component="a" href={detailHref} sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", borderColor: BRAND_BLUE, color: BRAND_BLUE, fontFamily: PRIMARY_FONT, "&:hover": { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

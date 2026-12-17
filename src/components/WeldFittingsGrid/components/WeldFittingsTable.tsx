@@ -14,6 +14,7 @@ import { type WeldFittingDTO, type WeldFittingFilterOptions } from '../../../api
 import { type WeldFittingFilters, WELD_FITTING_TYPE_LABELS, WELD_P1_TYPE_LABELS, WELD_P2_TYPE_LABELS } from '../hooks/weldFittingTypes'
 import { WeldFittingSidebar } from './WeldFittingSidebar'
 import { useCartStore } from '../../store/useCartStore'
+import AskOnWhatsAppButton from '../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 
@@ -118,7 +119,7 @@ function Row({ model, section }: { model: WeldFittingDTO; section: string }) {
                       {model.p2Size && <Spec label="Pipe Size" value={`${model.p2Size} ${model.p2Unit === 'mm' ? 'mm' : '"'}`} />}
                       {model.p2Type && <Spec label="Pipe Thread" value={WELD_P2_TYPE_LABELS[model.p2Type] ?? model.p2Type} />}
                     </Stack>
-                    <Stack direction="row" gap={2}>
+                    <Stack direction="row" gap={2} flexWrap="wrap">
                       <Button variant="contained" size="small"
                         onClick={e => { e.stopPropagation(); addToCart(cartPayload) }}
                         sx={{ bgcolor: BRAND_BLUE, textTransform: 'none', fontWeight: 700, borderRadius: '4px', '&:hover': { bgcolor: '#0090c8' } }}>
@@ -129,6 +130,7 @@ function Row({ model, section }: { model: WeldFittingDTO; section: string }) {
                         sx={{ borderColor: BRAND_BLUE, color: BRAND_BLUE, textTransform: 'none', fontWeight: 700, borderRadius: '4px', '&:hover': { borderColor: '#0090c8', color: '#0090c8', bgcolor: 'transparent' } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={model.partNo} size="small" sx={{ borderRadius: "4px" }} />
                     </Stack>
                   </Box>
                 </Stack>

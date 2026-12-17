@@ -12,6 +12,7 @@ import FilterListIcon from '@mui/icons-material/FilterList'
 import { type HPSealDTO, type HPSealFilters, type AvailableCountsSeal } from '../hooks/hpSealData'
 import { HPSealSidebar } from './HPSealSidebar'
 import { useCartStore } from '../../../store/useCartStore'
+import AskOnWhatsAppButton from '../../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -111,7 +112,7 @@ function HPSealRow({ row }: { row: HPSealDTO }) {
                       <Spec label="Pressure Rating" value={row.pressureRating} />
                       <Spec label="Material"        value={row.material} />
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={e => { e.stopPropagation(); handleAddToCart() }}
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' }, fontFamily: PRIMARY_FONT }}>
                         Add to Quote
@@ -120,6 +121,7 @@ function HPSealRow({ row }: { row: HPSealDTO }) {
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', borderColor: BRAND_BLUE, color: BRAND_BLUE, '&:hover': { bgcolor: alpha(BRAND_BLUE, 0.05) }, fontFamily: PRIMARY_FONT }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

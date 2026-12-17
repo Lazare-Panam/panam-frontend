@@ -12,6 +12,7 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import { useCartStore } from '../../../../store/useCartStore'
 import { BODY_MATERIAL_LABELS, END_CONNECTION_LABELS, VALVE_TYPE_LABELS, SB_SEAT_LABELS } from '../../hooks/types'
 import { type NeedleValveSBDTO } from '../../../../../api/needleValveApi'
+import AskOnWhatsAppButton from '../../../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 
@@ -120,7 +121,7 @@ function Row({ model }: { model: NeedleValveSBDTO }) {
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       {Object.entries(specs).map(([k, val]) => <Spec key={k} label={k} value={val} />)}
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={e => { e.stopPropagation(); handleAddToQuote() }}
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' } }}>
                         Add to Quote
@@ -129,6 +130,7 @@ function Row({ model }: { model: NeedleValveSBDTO }) {
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', borderColor: BRAND_BLUE, color: BRAND_BLUE, '&:hover': { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={model.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

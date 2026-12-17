@@ -12,6 +12,7 @@ import FilterListIcon from '@mui/icons-material/FilterList'
 import { type HPAdapterDTO, type HPAdapterFilters, type AvailableCountsAdapter } from '../hooks/hpAdapterData'
 import { HPAdapterSidebar } from './HPAdapterSidebar'
 import { useCartStore } from '../../../../store/useCartStore'
+import AskOnWhatsAppButton from '../../../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -117,7 +118,7 @@ function HPAdapterRow({ row }: { row: HPAdapterDTO }) {
                       <Spec label="Pressure Rating" value={row.pressureRating} />
                       <Spec label="Material"        value={row.material} />
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={e => { e.stopPropagation(); handleAddToCart() }}
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' }, fontFamily: PRIMARY_FONT }}>
                         Add to Quote
@@ -126,6 +127,7 @@ function HPAdapterRow({ row }: { row: HPAdapterDTO }) {
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', borderColor: BRAND_BLUE, color: BRAND_BLUE, '&:hover': { bgcolor: alpha(BRAND_BLUE, 0.05) }, fontFamily: PRIMARY_FONT }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

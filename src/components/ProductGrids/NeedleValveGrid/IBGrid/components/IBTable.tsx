@@ -8,6 +8,7 @@ import { useCartStore } from "../../../../store/useCartStore"
 import { BODY_MATERIAL_LABELS, END_CONNECTION_LABELS } from "../../hooks/types"
 import { type NeedleValveIBDTO } from "../../../../../api/needleValveApi"
 import { ProductTable } from "../../../Common/ProductTable"
+import AskOnWhatsAppButton from "../../../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 
@@ -101,7 +102,7 @@ function Row({ model }: { model: NeedleValveIBDTO }) {
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       {Object.entries(specs).filter(([, v]) => v).map(([k, v]) => <Spec key={k} label={k} value={v} />)}
                     </Stack>
-                    <Stack direction="row" spacing={1}>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                       <Button variant="contained" onClick={() => addItem(cartItem)}
                         sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", bgcolor: BRAND_BLUE, "&:hover": { bgcolor: "#0199d4" } }}>
                         Add to Quote
@@ -110,6 +111,7 @@ function Row({ model }: { model: NeedleValveIBDTO }) {
                         sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", borderColor: BRAND_BLUE, color: BRAND_BLUE, "&:hover": { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={model.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

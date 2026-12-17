@@ -12,6 +12,7 @@ import { type BallValveDTO, type BallValveFilterOptions } from '../../../api/bal
 import { SERIES_LABELS, BODY_MATERIAL_LABELS, type BallValveFilters } from './types'
 import { useCartStore } from '../../../components/store/useCartStore'
 import { BallValveSidebar } from './BallValveSidebar'
+import AskOnWhatsAppButton from '../../Common/AskOnWhatsAppButton'
 
 const BRAND_BLUE = '#01B0F0'
 
@@ -132,7 +133,7 @@ function Row({ model }: { model: BallValveDTO }) {
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       {Object.entries(specs).map(([k, v]) => <Spec key={k} label={k} value={v} />)}
                     </Stack>
-                    <Stack direction="row" gap={2}>
+                    <Stack direction="row" gap={2} flexWrap="wrap">
                       <Button variant="contained" onClick={handleAddToQuote}
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' } }}>
                         Add to Quote
@@ -141,6 +142,7 @@ function Row({ model }: { model: BallValveDTO }) {
                         sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', borderColor: BRAND_BLUE, color: BRAND_BLUE, '&:hover': { bgcolor: alpha(BRAND_BLUE, 0.05) } }}>
                         View Full Page
                       </Button>
+                      <AskOnWhatsAppButton product={model.partNumber} />
                     </Stack>
                   </Box>
                 </Stack>

@@ -9,6 +9,7 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import { type SwivelGaugeAdaptorDTO } from '../hooks/swivelGaugeAdaptorsData'
 import { type SGAFilters, type AvailableCountsSGA } from './SGATypes'
 import { useCartStore } from '../../store/useCartStore'
+import AskOnWhatsAppButton from '../../Common/AskOnWhatsAppButton'
 const BRAND_BLUE = '#01B0F0'
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
 
@@ -108,10 +109,13 @@ function SGARow({ row }: { row: SwivelGaugeAdaptorDTO }) {
                       <Spec label="Cap A/F" value={row.capAcrossFlats} />
                       <Spec label="Material" value={row.material} />
                     </Stack>
-                    <Button variant="contained" onClick={handleAddToCart}
-                      sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' }, fontFamily: PRIMARY_FONT }}>
-                      Add to Quote
-                    </Button>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                      <Button variant="contained" onClick={handleAddToCart}
+                        sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_BLUE, '&:hover': { bgcolor: '#0199d4' }, fontFamily: PRIMARY_FONT }}>
+                        Add to Quote
+                      </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
+                    </Stack>
                   </Box>
                 </Stack>
               </Box>

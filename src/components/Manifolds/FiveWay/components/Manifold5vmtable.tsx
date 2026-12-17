@@ -8,6 +8,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp"
 import { type Manifold5VMDTO } from "../hooks/types"
 import { useCartStore } from "../../../store/useCartStore"
+import AskOnWhatsAppButton from "../../../Common/AskOnWhatsAppButton"
 
 const BRAND_BLUE = "#01B0F0"
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
@@ -136,16 +137,19 @@ function Manifold5VMRow({ row }: { row: Manifold5VMDTO }) {
                       <Spec label="Max Pressure" value={row.maxPressure} />
                       <Spec label="Special Service" value={row.specialService.length ? row.specialService.join(', ') : 'Standard'} />
                     </Stack>
-                    <Button
-                      variant="contained"
-                      onClick={handleAddToCart}
-                      sx={{
-                        textTransform: "none", fontWeight: 700, borderRadius: "6px",
-                        bgcolor: BRAND_BLUE, "&:hover": { bgcolor: "#0199d4" },
-                        fontFamily: PRIMARY_FONT,
-                      }}>
-                      Add to Quote
-                    </Button>
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                      <Button
+                        variant="contained"
+                        onClick={handleAddToCart}
+                        sx={{
+                          textTransform: "none", fontWeight: 700, borderRadius: "6px",
+                          bgcolor: BRAND_BLUE, "&:hover": { bgcolor: "#0199d4" },
+                          fontFamily: PRIMARY_FONT,
+                        }}>
+                        Add to Quote
+                      </Button>
+                      <AskOnWhatsAppButton product={row.partNumber} />
+                    </Stack>
                   </Box>
                 </Stack>
               </Box>
